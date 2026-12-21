@@ -2,11 +2,11 @@
 
 > End-to-end **Retrieval-Augmented Generation** pipeline that answers questions about [FastAPI](https://fastapi.tiangolo.com/) using **only** the official documentation, with inline citations and a reproducible evaluation.
 
-Built from scratch — no LangChain, no LlamaIndex. Every component (ingestion, chunking, embedding, retrieval, generation, evaluation) is a small, readable module you can point at and explain.
+Built from scratch without LangChain or LlamaIndex. 
 
 ---
 
-## ✨ What it does
+## What it does
 
 - **Ingests** the official FastAPI docs directly from the source repository (Markdown, not scraped HTML — stable and versioned).
 - **Chunks** documents by Markdown headers (H2/H3), preserving semantic coherence instead of cutting blindly by character count.
