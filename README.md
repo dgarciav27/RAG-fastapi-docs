@@ -21,24 +21,32 @@ Built from scratch without LangChain or LlamaIndex.
 
 Evaluated on a 16-question golden set (`data/golden_set.json`), each labeled with the expected source document:
 
-| Metric | Value |
-|---|---|
-| **hit@4** | **0.94** |
-| **MRR** | **0.81** |
-| Chunks indexed | ~1,200 |
-| Mean chunk size | ~1,150 chars |
+| Metric      | Value |
+|-------------|-------|
+| **hit@4**   | **1.00** |
+| **MRR**     | **0.927** |
+| Chunks      | 676 |
+| Embed model | `all-MiniLM-L6-v2` (384-dim) |
+
+- **hit@4 = 1.00** — every question retrieves the expected source document
+  within the top 4 results.
+- **MRR = 0.927** — the expected document is, on average, at rank ~1.08
+  (i.e. almost always the first result).
 
 > Retrieval quality was measured by checking whether the expected source document appears in the top-k results and at which rank (reciprocal rank).
 
-**Chunking ablation** (what made the difference):
+**Chunking ablation** (same golden set, same embedder):
 
-| `max_chars` | hit@4 | MRR |
-|---|---|---|
-| 800 | 0.88 | 0.72 |
-| **1500** | **0.94** | **0.81** |
-| 2500 | 0.91 | 0.77 |
+| `max_chars` | chunks | hit@4 | MRR |
+|---|---|---|---|
+| 800 | 976 | 1.000 | 0.875 |
+| **1500** | **676** | **1.000** | **0.927** |
+| 2500 | 437 | 0.938 | 0.875 |
 
-The 1500-char setting with header-aware splitting and 100-char overlap gave the best balance between context completeness and retrieval precision.
+`max_chars=1500` with 100-char overlap was chosen because it gives the
+best MRR (0.927) while keeping the index small (676 chunks). Larger
+chunks (2500) lose retrieval precision; smaller chunks (800) don't
+improve hit@4 and rank the correct document slightly worse on average.
 
 ## Project structure
 
