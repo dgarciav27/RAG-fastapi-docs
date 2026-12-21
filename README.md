@@ -42,41 +42,30 @@ The 1500-char setting with header-aware splitting and 100-char overlap gave the 
 
 ## Project structure
 
+```text
 rag-fastapi-docs/
+│
 ├── README.md
-
 ├── requirements.txt
-
 ├── .env.example
-
 ├── .gitignore
-
+│
 ├── src/
-
-│   ├── ingest.py        # download + clean markdown from the FastAPI repo
-
-│   ├── chunking.py      # header-aware chunker
-
-│   ├── index.py         # embed + persist to ChromaDB
-
-│   ├── retriever.py     # cosine top-k retrieval
-
-│   ├── generate.py      # prompt construction + LLM call with citations
-
-│   ├── evaluate.py      # hit@k, MRR over the golden set
-
-│   └── app.py           # Streamlit chat UI
-
+│   ├── ingest.py        # Download and clean Markdown files from the FastAPI repository
+│   ├── chunking.py      # Header-aware text chunking
+│   ├── index.py         # Generate embeddings and persist them in ChromaDB
+│   ├── retriever.py     # Cosine similarity-based top-k retrieval
+│   ├── generate.py      # Prompt construction and LLM generation with citations
+│   ├── evaluate.py      # Hit@k and MRR evaluation on the golden set
+│   └── app.py           # Streamlit chat interface
+│
 ├── data/
-
-│   ├── golden_set.json  # 16 questions with expected source docs
-
-│   └── chroma/          # persistent vector store (~2 MB)
-
+│   ├── golden_set.json  # 16 questions with expected source documents
+│   └── chroma/          # Persistent vector store (~2 MB)
+│
 ├── notebooks/
-
 │   └── 01_pipeline_colab.ipynb
-
+│
 └── tests/
-
     └── test_chunking.py
+```
