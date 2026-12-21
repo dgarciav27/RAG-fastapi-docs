@@ -39,3 +39,26 @@ Evaluated on a 16-question golden set (`data/golden_set.json`), each labeled wit
 | 2500 | 0.91 | 0.77 |
 
 The 1500-char setting with header-aware splitting and 100-char overlap gave the best balance between context completeness and retrieval precision.
+
+## Project structure
+
+rag-fastapi-docs/
+├── README.md
+├── requirements.txt
+├── .env.example
+├── .gitignore
+├── src/
+│   ├── ingest.py        # download + clean markdown from the FastAPI repo
+│   ├── chunking.py      # header-aware chunker
+│   ├── index.py         # embed + persist to ChromaDB
+│   ├── retriever.py     # cosine top-k retrieval
+│   ├── generate.py      # prompt construction + LLM call with citations
+│   ├── evaluate.py      # hit@k, MRR over the golden set
+│   └── app.py           # Streamlit chat UI
+├── data/
+│   ├── golden_set.json  # 16 questions with expected source docs
+│   └── chroma/          # persistent vector store (~2 MB)
+├── notebooks/
+│   └── 01_pipeline_colab.ipynb
+└── tests/
+    └── test_chunking.py
